@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Blank Map — Third-Person Locomotion</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Loading / error -->
+    <div id="loading" class="overlay-center">
+      <div class="spinner"></div>
+      <p>Loading character…</p>
+    </div>
+    <div id="error" class="overlay-center hidden">
+      <div class="panel error-panel">
+        <h2>Could not load the character</h2>
+        <p id="error-detail"></p>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <header class="hud hud-top-left">
+      <h1>Blank Map <span>· Locomotion Test</span></h1>
+      <p>Beta character (Mixamo rig) · procedural mocap-style animation</p>
+    </header>
+
+    <!-- Buttons -->
+    <div class="hud hud-top-right">
+      <button id="btn-demo" class="hud-btn active" title="Toggle automatic animation demo">▶ Demo</button>
+      <button id="btn-sound" class="hud-btn active" title="Toggle sound (M)">♪ Sound</button>
+      <button id="btn-reset" class="hud-btn" title="Reset position (R)">⟲ Reset</button>
+    </div>
+
+    <!-- Animation state readout -->
+    <div class="hud hud-bottom-center">
+      <div id="state-pill"><span id="state-dot"></span><span id="state-text">Loading…</span><span id="state-speed"></span></div>
+    </div>
+
+    <!-- Desktop help -->
+    <footer class="hud hud-bottom-left" id="help">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move &nbsp; <kbd>Mouse</kbd> Camera (click to lock)</div>
+      <div><kbd>Shift</kbd> Sprint &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>C</kbd>/<kbd>Ctrl</kbd> Crouch &nbsp; <kbd>Wheel</kbd> Zoom</div>
+    </footer>
+
+    <!-- Touch controls -->
+    <div id="touch-ui" class="hidden">
+      <div id="joystick"><div id="joystick-knob"></div></div>
+      <div class="touch-buttons">
+        <button id="btn-crouch" class="touch-btn">Crouch</button>
+        <button id="btn-run" class="touch-btn">Run</button>
+        <button id="btn-jump" class="touch-btn big">Jump</button>
+      </div>
+    </div>
+
+    <div id="crosshair" class="hidden"></div>
+    <div id="lock-hint" class="hidden">Click to capture the mouse — <span>Esc</span> to release</div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
