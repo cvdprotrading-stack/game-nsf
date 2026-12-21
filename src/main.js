@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
@@ -22,6 +23,7 @@ import {
 
 const app = document.getElementById('app');
 const loadingEl = document.getElementById('loading');
+const loadingText = document.getElementById('loading-text');
 const errorEl = document.getElementById('error');
 const errorDetail = document.getElementById('error-detail');
 const stateText = document.getElementById('state-text');
@@ -282,7 +284,13 @@ function upgradeMaterials(model) {
 
 async function loadCharacter() {
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync('./assets/character.glb');
+  loader.setMeshoptDecoder(MeshoptDecoder); // character.glb is meshopt-compressed (260 KB)
+  const gltf = await loader.loadAsync('./assets/character.glb', (e) => {
+    if (loadingText && e.total > 0) {
+      loadingText.textContent = `Loading character… ${Math.round((e.loaded / e.total) * 100)}%`;
+    }
+  });
+  if (loadingText) loadingText.textContent = 'Building skeleton…';
   const model = gltf.scene;
   upgradeMaterials(model);
 

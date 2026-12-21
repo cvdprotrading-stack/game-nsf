@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Blank Map — Third-Person Locomotion</title>
+    <link rel="preload" href="./assets/character.glb" as="fetch" crossorigin="anonymous" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
@@ -12,7 +13,7 @@
     <!-- Loading / error -->
     <div id="loading" class="overlay-center">
       <div class="spinner"></div>
-      <p>Loading character…</p>
+      <p id="loading-text">Loading character…</p>
     </div>
     <div id="error" class="overlay-center hidden">
       <div class="panel error-panel">

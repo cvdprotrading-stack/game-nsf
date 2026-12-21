@@ -1,0 +1,25 @@
+BLANK MAP — THIRD-PERSON GAME (ready to play build)
+
+HOW TO PLAY (takes 10 seconds):
+1. Unzip this folder anywhere.
+2. Open a terminal/command prompt inside the unzipped folder.
+3. Run ONE of these:
+     python -m http.server 8000
+   or (if you have Node.js):
+     npx serve .
+4. Open http://localhost:8000 in your browser. Done!
+
+(Do NOT just double-click index.html — browsers block game files
+loaded that way. The tiny local server above is required.)
+
+CONTROLS:
+  WASD / arrows ..... Move
+  Mouse ............. Camera (click to lock, wheel to zoom)
+  Shift ............. Sprint
+  Space ............. Jump
+  C or Ctrl ......... Crouch
+  R ................. Reset position
+  M ................. Mute
+
+The game starts in Demo mode (character walks/runs/jumps on its own).
+Press any movement key to take control.

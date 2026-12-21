@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import fs from 'fs';
 import { createRig, poseCharacter, clamp } from '../src/proceduralAnimation.js';
 
 const buf = fs.readFileSync('public/assets/character.glb');
 const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset+buf.byteLength);
-const gltf = await new GLTFLoader().parseAsync(ab, '');
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(ab, '');
 const model = gltf.scene;
 const group = new THREE.Group(); group.add(model);
 const rig = createRig(model);

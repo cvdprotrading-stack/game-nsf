@@ -8,7 +8,8 @@ mocap-style locomotion system.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # dev server with live reload
+npm run serve      # production build + fast static serving (recommended)
 ```
 
 The game starts in **Demo mode**: the character idles, walks, runs,
@@ -42,8 +43,11 @@ sky + sun (Three.js `Sky`), soft shadows and ACES tone mapping.
 - Source: `character.fbx` — Mixamo-rigged (`mixamorig:*`, 65 bones),
   **T-pose only, no baked animation take**.
 - Three.js's `FBXLoader` rejects binary FBX 6100, so the mesh was
-  converted once to `public/assets/character.glb` (1.9 MB) with
-  FBX2glTF. To regenerate: `npm i -D fbx2gltf && node scripts/convert-character.cjs`.
+  converted once to `public/assets/character.glb` with FBX2glTF, then
+  meshopt-compressed to 260 KB with gltf-transform (7× smaller, loads
+  ~7× faster; three.js decodes it transparently). To regenerate the
+  raw conversion: `npm i -D fbx2gltf && node scripts/convert-character.cjs`,
+  then `gltf-transform optimize character.glb character-opt.glb --compress meshopt --flatten false --join false --simplify false --palette false --instance false --texture-compress false`.
 - All motion is synthesised per-frame in
   [`src/proceduralAnimation.js`](src/proceduralAnimation.js):
 
